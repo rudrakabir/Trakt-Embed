@@ -14,13 +14,13 @@
     },
     {
       "type": "movies",
-      "title": "Rebel Ridge",
-      "year": 2024,
+      "title": "John Wick: Chapter 2",
+      "year": 2017,
       "episode": null,
       "season": null,
       "number": null,
-      "watched_at": "2026-11-23",
-      "poster": "https://image.tmdb.org/t/p/w200/xEt2GSz9z5rSVpIHMiGdtf0czyf.jpg",
+      "watched_at": "2026-12-07",
+      "poster": "https://image.tmdb.org/t/p/w200/hXWBc0ioZP3cN4zCu6SN3YHXZVO.jpg",
       "date_precision": "day"
     }
   ]
