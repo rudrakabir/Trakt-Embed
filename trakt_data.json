@@ -14,13 +14,13 @@
     },
     {
       "type": "movies",
-      "title": "John Wick: Chapter 2",
-      "year": 2017,
+      "title": "John Wick: Chapter 3 - Parabellum",
+      "year": 2019,
       "episode": null,
       "season": null,
       "number": null,
       "watched_at": "2026-12-07",
-      "poster": "https://image.tmdb.org/t/p/w200/hXWBc0ioZP3cN4zCu6SN3YHXZVO.jpg",
+      "poster": "https://image.tmdb.org/t/p/w200/ziEuG1essDuWuC5lpWUaw1uXY2O.jpg",
       "date_precision": "day"
     }
   ]
