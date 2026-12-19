@@ -14,13 +14,13 @@
     },
     {
       "type": "movies",
-      "title": "Sorry to Bother You",
-      "year": 2018,
+      "title": "Primetime",
+      "year": 2026,
       "episode": null,
       "season": null,
       "number": null,
-      "watched_at": "2026-12-18",
-      "poster": "https://image.tmdb.org/t/p/w200/peTl1V04E9ppvhgvNmSX0r2ALqO.jpg",
+      "watched_at": "2026-12-19",
+      "poster": "https://image.tmdb.org/t/p/w200/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
       "date_precision": "day"
     }
   ]
