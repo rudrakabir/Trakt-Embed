@@ -7,11 +7,13 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import time
+import re
 from urllib.parse import quote
 import requests
 from dotenv import load_dotenv
 
-TIMEOUT = (5, 25)
+TIMEOUT = (4, 12)
 
 
 class FetchError(Exception):
@@ -23,11 +25,31 @@ class AuthError(FetchError):
 
 
 def fetch_last_watched(kind, headers, session=requests, username='me'):
+    for attempt in range(3):
+        delay = 2 ** (attempt + 1)
+        try:
+            response = session.get(f'https://api.trakt.tv/users/{quote(username, safe="")}/history/{kind}',
+                                   headers=headers, params={'limit': 1}, timeout=TIMEOUT,
+                                   allow_redirects=False)
+            if response.status_code not in (408, 429) and response.status_code < 500:
+                break
+            reason = f'HTTP {response.status_code}'
+            wait = response.headers.get('Retry-After')
+            if isinstance(wait, str) and wait.isdecimal() and len(wait) < 6:
+                delay = int(wait)
+            elif response.status_code == 429:
+                delay = 15
+        except requests.RequestException:
+            reason = 'network error or timeout'
+        if attempt == 2 or delay > 20:
+            raise FetchError(f'Trakt {kind}: {reason}. Retry next run; preserving history.')
+        print(f'::warning::Trakt {kind}: {reason}. Retrying in {delay}s.')
+        time.sleep(delay)
     try:
-        response = session.get(f'https://api.trakt.tv/users/{quote(username, safe="")}/history/{kind}',
-                               headers=headers, params={'limit': 1}, timeout=TIMEOUT)
         if response.status_code == 401:
-            raise AuthError('Trakt authentication failed. Refresh or reauthorize your token.')
+            if username != 'me':
+                raise AuthError('Trakt HTTP 401: check TRAKT_CLIENT_ID and public access.')
+            raise AuthError('Trakt HTTP 401: check OAuth authorization.')
         if response.status_code != 200:
             raise FetchError(f'Trakt history failed (HTTP {response.status_code}).')
         data = response.json()
@@ -39,10 +61,16 @@ def fetch_last_watched(kind, headers, session=requests, username='me'):
         media = 'movie' if kind == 'movies' else 'show'
         if not isinstance(item, dict) or not isinstance(item.get(media), dict):
             raise FetchError('Incomplete Trakt history item.')
-        if not item[media].get('title') or not item.get('watched_at'):
+        title = item[media].get('title')
+        if not isinstance(title, str) or not title.strip() or not item.get('watched_at'):
             raise FetchError('Missing title or watch date.')
         if kind == 'episodes' and not isinstance(item.get('episode'), dict):
             raise FetchError('Missing episode details.')
+        if kind == 'episodes':
+            title = item['episode'].get('title')
+            if not isinstance(title, str) or not title.strip():
+                raise FetchError('Missing episode title.')
+        watch_date(item['watched_at'])
         return item
     except (requests.RequestException, ValueError) as exc:
         raise FetchError('Unable to read Trakt history; existing output preserved.') from exc
@@ -57,7 +85,7 @@ def get_tmdb_image(media, kind, token, session=requests):
                                headers={'Authorization': f'Bearer {token}'}, timeout=TIMEOUT)
         if response.status_code == 200:
             path = response.json().get('poster_path')
-            if isinstance(path, str) and path.startswith('/') and not path.startswith('//'):
+            if isinstance(path, str) and re.fullmatch(r'/[A-Za-z0-9_-]+[.](jpg|png|webp)', path):
                 return 'https://image.tmdb.org/t/p/w200' + path
     except (requests.RequestException, ValueError, AttributeError):
         pass
@@ -144,6 +172,8 @@ def main(argv=None):
     try:
         show = fetch_last_watched('episodes', headers, username=args.username)
         movie = fetch_last_watched('movies', headers, username=args.username)
+        if args.date_only and args.json_output and (not show or not movie):
+            raise FetchError('Expected both public histories; check profile visibility.')
         token = os.getenv('TMDB_ACCESS_TOKEN')
         posters = (get_tmdb_image(show['show'], 'tv', token) if show else None,
                    get_tmdb_image(movie['movie'], 'movie', token) if movie else None)
@@ -165,6 +195,20 @@ def main(argv=None):
             if args.date_only:
                 feed['items'][-1]['date_precision'] = 'day'
         serialized = json.dumps(feed, ensure_ascii=False, indent=2) + '\n'
+        if args.date_only and args.json_output and Path(args.json_output).exists():
+            try:
+                prior = {i['type']: i for i in json.loads(Path(args.json_output).read_text())['items']}
+            except (ValueError, TypeError, KeyError):
+                prior = {}
+            for item in feed['items']:
+                old = prior.get(item['type'], {})
+                same = all(old.get(k) == item[k] for k in ('title', 'episode', 'year', 'season', 'number'))
+                if same and not item['poster'] and isinstance(old.get('poster'), str) and re.fullmatch(
+                        r'https://image[.]tmdb[.]org/t/p/w200/[A-Za-z0-9_-]+[.](jpg|png|webp)', old['poster']):
+                    item['poster'] = old['poster']
+                print(item['type'], item['watched_at'], 'same title' if same else 'new title')
+            serialized = json.dumps(feed, ensure_ascii=False, indent=2) + '\n'
+            html = render_html(show, movie, [i['poster'] for i in feed['items']], args.fragment)
         write_atomic(args.output, html)
         if args.json_output:
             write_atomic(args.json_output, serialized)
