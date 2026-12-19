@@ -3,13 +3,13 @@
   "items": [
     {
       "type": "episodes",
-      "title": "Lanterns",
-      "year": 2026,
-      "episode": "Pilot",
-      "season": 1,
+      "title": "Superstore",
+      "year": 2015,
+      "episode": "Back to School",
+      "season": 4,
       "number": 1,
-      "watched_at": "2026-10-07",
-      "poster": "https://image.tmdb.org/t/p/w200/23JHczmoLS41U760uaBNKZ3mLst.jpg",
+      "watched_at": "2026-12-19",
+      "poster": "https://image.tmdb.org/t/p/w200/A2ogFsUOqMPh1oUixYXJsJ2L8ji.jpg",
       "date_precision": "day"
     },
     {
