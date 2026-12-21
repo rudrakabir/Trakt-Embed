@@ -8,19 +8,19 @@
       "episode": "Back to School",
       "season": 4,
       "number": 1,
-      "watched_at": "2026-12-19",
+      "watched_at": "2026-12-21",
       "poster": "https://image.tmdb.org/t/p/w200/A2ogFsUOqMPh1oUixYXJsJ2L8ji.jpg",
       "date_precision": "day"
     },
     {
       "type": "movies",
-      "title": "Primetime",
+      "title": "How to Rob a Bank",
       "year": 2026,
       "episode": null,
       "season": null,
       "number": null,
-      "watched_at": "2026-12-19",
-      "poster": "https://image.tmdb.org/t/p/w200/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
+      "watched_at": "2026-12-21",
+      "poster": "https://image.tmdb.org/t/p/w200/8sMzu56Nok5WlEXCRdflEgshYQO.jpg",
       "date_precision": "day"
     }
   ]
