@@ -3,13 +3,13 @@
   "items": [
     {
       "type": "episodes",
-      "title": "The Wire",
-      "year": 2002,
-      "episode": "Soft Eyes",
-      "season": 4,
-      "number": 2,
-      "watched_at": "2026-12-22",
-      "poster": "https://image.tmdb.org/t/p/w200/4lbclFySvugI51fwsyxBTOm4DqK.jpg",
+      "title": "House",
+      "year": 2004,
+      "episode": "Informed Consent",
+      "season": 3,
+      "number": 3,
+      "watched_at": "2026-12-23",
+      "poster": "https://image.tmdb.org/t/p/w200/3Cz7ySOQJmqiuTdrc6CY0r65yDI.jpg",
       "date_precision": "day"
     },
     {
