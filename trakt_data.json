@@ -3,13 +3,13 @@
   "items": [
     {
       "type": "episodes",
-      "title": "House",
-      "year": 2004,
-      "episode": "Que Será Será",
-      "season": 3,
-      "number": 6,
-      "watched_at": "2026-12-25",
-      "poster": "https://image.tmdb.org/t/p/w200/3Cz7ySOQJmqiuTdrc6CY0r65yDI.jpg",
+      "title": "Frisco King",
+      "year": 2026,
+      "episode": "You Gotta Give a Little to Get a Little",
+      "season": 1,
+      "number": 2,
+      "watched_at": "2026-12-27",
+      "poster": "https://image.tmdb.org/t/p/w200/9wNdTWthGpTZZaOBKlO07pK77pU.jpg",
       "date_precision": "day"
     },
     {
