@@ -3,13 +3,13 @@
   "items": [
     {
       "type": "episodes",
-      "title": "House",
-      "year": 2004,
-      "episode": "Finding Judas",
-      "season": 3,
+      "title": "Banshee",
+      "year": 2013,
+      "episode": "Homecoming",
+      "season": 2,
       "number": 9,
-      "watched_at": "2026-12-29",
-      "poster": "https://image.tmdb.org/t/p/w200/3Cz7ySOQJmqiuTdrc6CY0r65yDI.jpg",
+      "watched_at": "2026-12-31",
+      "poster": "https://image.tmdb.org/t/p/w200/5nXFiz8Rn8eezVjSTZBd7HmnF1G.jpg",
       "date_precision": "day"
     },
     {
